@@ -1,6 +1,14 @@
 ---
 title: Parkhausradar
 description: Parkhausradar ist eine mobil optimierte Web-App, die die aktuelle Belegung der Parkhäuser in der Münchner Innenstadt auf einer interaktiven Karte zeigt.
+status: abgeschlossen
+partner: Mobilitätsreferat
+zeitraum: 2026
+themen:
+  - Mobilität
+  - Offene Daten
+  - Open Source
+bild: /images/parkhausradar_desktop_screenshot.jpg
 ---
 
 # Parkhausradar <Badge type="tip" text="Abgeschlossen" />

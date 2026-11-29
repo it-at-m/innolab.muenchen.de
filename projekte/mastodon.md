@@ -1,5 +1,5 @@
 ---
-title: Mastodon-Instanz social.muenchen.de
+title: Die städtische Mastodon-Instanz - social.muenchen.de
 description: Unter social.muenchen.de betreibt die Landeshauptstadt München eine eigene Mastodon-Instanz im Fediverse, offen lesbar ohne Konto und mit einem Backup, das den Anbieterwechsel mitplant.
 ---
 
@@ -14,9 +14,6 @@ Der Kanal ist seit dem Soft Launch im September 2026 erreichbar, aber noch nicht
 
 Dieser Bericht beschreibt, wie wir dabei vorgegangen sind, wie die Instanz betrieben wird und welche Frage uns am meisten Arbeit gemacht hat.
 Wir wollen zeigen, wie so ein Vorhaben im InnoLab abläuft.
-
-**Zeitraum:** 2026\
-**Partner:** Betrieb von it@M
 
 ## Ausgangslage
 
@@ -44,13 +41,13 @@ Die Ziele:
 
 Beteiligt waren das InnoLab und der Betrieb von it@M.
 Konten bekommen ausschließlich städtische Stellen, die Registrierung ist nicht offen.
-Moderiert und redigiert wird dezentral: Jedes Referat verantwortet sein eigenes Profil.
+Moderiert und redigiert wird dezentral: Jeder Account verantwortet das eigene Profil.
 
 ## Betriebsmodell
 
 Die Instanz läuft bei einem deutschen Hosting-Anbieter in einem Rechenzentrum in Frankfurt.
-Einmal täglich wird vollständig in das städtische Rechenzentrum gesichert.
-Eingesetzt wird Mastodon in Version 4.6 oder neuer, also der Stand, der den umfangreichen Durchgang zur Barrierefreiheit enthält.
+Einmal täglich wird ein Abbild aller Daten (Posts, Accounts usw.) vollständig in das städtische Rechenzentrum gesichert.
+Eingesetzt wird die neuste Mastodon-Version, aktuell ist das Version 4.7.
 
 Die Instanz ist datensparsam ausgelegt.
 Wer mitliest, braucht kein Konto, es gibt kein Tracking und keine Analyse-Cookies.
@@ -58,13 +55,13 @@ IP-Adressen aus den Serverprotokollen werden spätestens nach 14 Tagen gelöscht
 
 Von der Entscheidung bis zur technisch lauffähigen Instanz vergingen nur wenige Monate.
 Das war möglich, weil nichts entwickelt wurde.
-Mastodon ist ausgereifte Open-Source-Software mit einer großen Community, und die Arbeit lag entsprechend nicht im Code, sondern in der Einbettung in die Verwaltung: Betrieb, Backup, Regelwerk und Nutzung.
+Mastodon ist ausgereifte Open-Source-Software mit einer großen Community, und die Arbeit lag entsprechend nicht im Code, sondern in der Einbettung in die Verwaltung: Betrieb, Freigabeprozess, Backup, Regelwerk und Nutzung.
 
 ## Test und Abnahme
 
 Vor der Freigabe haben wir die Instanz manuell getestet, aus dem Verwaltungsnetz und aus dem offenen Internet.
 Grundlage war die offizielle Mastodon-Dokumentation.
-Geprüft wurden Profil, Posts, Interaktion, Zitate sowie die Moderations- und Administrationsfunktionen, dazu die Sicht von außen ohne Anmeldung.
+Geprüft wurden Profil, Posts, Interaktion, Zitate, Barrierefreiheit sowie die Moderations- und Administrationsfunktionen, dazu die Sicht von außen ohne Anmeldung.
 
 ## Die Frage, die uns am meisten beschäftigt hat
 
@@ -96,7 +93,7 @@ Die Domain social.muenchen.de bleibt in jedem Fall bei der Stadt, und damit merk
 
 _Das Backup liegt im städtischen Rechenzentrum und trägt die ganze Instanz._
 
-Wer digitale Souveränität ernst meint, muss den Ausstieg mitplanen, und zwar beim Aufbau und nicht bei der Kündigung.
+Wer digitale Souveränität ernst meint, muss einen möglichen Aus- oder Umstieg mitplanen, und zwar beim Aufbau der Infrastruktur und nicht erst bei der Kündigung.
 Souveränität zeigt sich nicht nur daran, wo ein Server steht, sondern auch daran, ob man ihn ohne große Schmerzen wechseln kann.
 
 ## Stand

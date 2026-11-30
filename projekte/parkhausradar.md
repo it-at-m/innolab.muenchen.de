@@ -11,7 +11,7 @@ themen:
 bild: /images/parkhausradar_vorschau.webp
 ---
 
-# Parkhausradar <Badge type="tip" text="Abgeschlossen" />
+# Parkhausradar <ProjectStatus />
 
 Mit dem Parkhausradar sehen Bürger\*innen auf dem Smartphone, wie viele Plätze in den Parkhäusern der Münchner Innenstadt gerade frei sind.
 

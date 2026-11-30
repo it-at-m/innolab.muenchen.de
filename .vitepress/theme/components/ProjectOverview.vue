@@ -15,6 +15,8 @@ import type { Project, ProjectStatus } from "../data/projects";
 import { isProjectStatus, PROJECT_STATUS } from "../data/projects";
 import { data as projects } from "../data/projects.data";
 import ProjectCover from "./ProjectCover.vue";
+import ProjectStatusBadge from "./ProjectStatusBadge.vue";
+import ProjectStatusMarker from "./ProjectStatusMarker.vue";
 
 const status = ref<ProjectStatus | null>(null);
 const theme = ref<string | null>(null);
@@ -79,7 +81,7 @@ function metaLine(project: Project): string {
 onMounted(() => {
   const params = new URLSearchParams(window.location.search);
   const fromUrl = params.get("status");
-  if (isProjectStatus(fromUrl)) {
+  if (isProjectStatus(fromUrl) && projects.some((p) => p.status === fromUrl)) {
     status.value = fromUrl;
   }
   const themeFromUrl = params.get("thema");
@@ -124,7 +126,10 @@ watch([status, theme], ([newStatus, newTheme]) => {
           class="po-filter-label"
           >Status</span
         >
-        <div class="po-segmented">
+        <div
+          class="po-segmented"
+          :data-count="statusOptions.length + 1"
+        >
           <button
             type="button"
             class="po-segment"
@@ -142,10 +147,7 @@ watch([status, theme], ([newStatus, newTheme]) => {
             :disabled="option.count === 0 && status !== option.value"
             @click="status = option.value"
           >
-            <span
-              class="po-dot"
-              :data-status="option.value"
-            />
+            <ProjectStatusMarker :status="option.value" />
             {{ option.label }}
             <span class="po-count">{{ option.count }}</span>
           </button>
@@ -217,16 +219,10 @@ watch([status, theme], ([newStatus, newTheme]) => {
               v-else
               :seed="project.url"
             />
-            <span
+            <ProjectStatusBadge
               class="po-status"
-              :data-status="project.status"
-            >
-              <span
-                class="po-dot"
-                :data-status="project.status"
-              />
-              {{ PROJECT_STATUS[project.status] }}
-            </span>
+              :status="project.status"
+            />
           </div>
 
           <div class="po-body">
@@ -421,14 +417,28 @@ watch([status, theme], ([newStatus, newTheme]) => {
   background-color: rgba(255, 255, 255, 0.2);
 }
 
-.po-segment[aria-pressed="true"] .po-dot[data-status="abgeschlossen"] {
-  background-color: #ffffff;
+/* On the blue active segment the status colors lose contrast, so the
+   marker turns white and keeps its shape. */
+.po-segment[aria-pressed="true"] :deep(.project-status-marker) {
+  --marker-color: #ffffff;
+  --marker-glyph-color: var(--vp-c-brand-3);
 }
 
-/* On phones the three segments have to fit side by side. */
+/* On phones up to three segments fit side by side; four become a 2 × 2
+   grid instead of hiding the last one in a scroll area. */
 @media (max-width: 767px) {
   .po-filters {
     padding: 16px;
+  }
+
+  .po-segmented[data-count="4"] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-self: stretch;
+  }
+
+  .po-segmented[data-count="4"] .po-segment {
+    justify-content: center;
   }
 
   .po-segment {
@@ -512,21 +522,6 @@ watch([status, theme], ([newStatus, newTheme]) => {
   background-color: rgba(255, 255, 255, 0.2);
 }
 
-.po-dot {
-  width: 8px;
-  height: 8px;
-  flex-shrink: 0;
-  border-radius: 50%;
-}
-
-.po-dot[data-status="in-arbeit"] {
-  background-color: #f2a900;
-}
-
-.po-dot[data-status="abgeschlossen"] {
-  background-color: var(--vp-c-brand-2);
-}
-
 /* Result bar */
 
 .po-result-bar {
@@ -556,7 +551,11 @@ watch([status, theme], ([newStatus, newTheme]) => {
   text-decoration-thickness: 2px;
 }
 
-/* Grid */
+/* Grid
+
+   Cards are subgrids of the list, so cover, meta line, title, description
+   and themes line up across a row of cards: the themes always start at the
+   same height, however long the title or description is. */
 
 .po-grid {
   display: grid;
@@ -567,13 +566,21 @@ watch([status, theme], ([newStatus, newTheme]) => {
   list-style: none;
 }
 
+.po-grid > li {
+  display: grid;
+  grid-row: span 5;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+}
+
 /* Card */
 
 .po-card {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
+  display: grid;
+  grid-row: span 5;
+  grid-template-rows: subgrid;
+  row-gap: 0;
   overflow: hidden;
   border: 1px solid var(--vp-c-divider);
   border-radius: 16px;
@@ -597,14 +604,15 @@ watch([status, theme], ([newStatus, newTheme]) => {
 
 .po-cover {
   position: relative;
+  grid-row: 1;
   aspect-ratio: 16 / 10;
   overflow: hidden;
   border-bottom: 1px solid var(--vp-c-divider);
   background-color: var(--vp-c-bg-soft);
 }
 
-.po-cover img,
-.po-cover :deep(svg) {
+.po-cover > img,
+.po-cover > :deep(.project-cover) {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -612,8 +620,8 @@ watch([status, theme], ([newStatus, newTheme]) => {
   transition: transform 0.5s ease;
 }
 
-.po-card:hover .po-cover img,
-.po-card:hover .po-cover :deep(svg) {
+.po-card:hover .po-cover > img,
+.po-card:hover .po-cover > :deep(.project-cover) {
   transform: scale(1.03);
 }
 
@@ -621,26 +629,19 @@ watch([status, theme], ([newStatus, newTheme]) => {
   position: absolute;
   top: 12px;
   left: 12px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 4px 12px 4px 10px;
-  border-radius: 999px;
-  background-color: var(--vp-c-bg-elv);
   box-shadow: 0 1px 4px rgba(0, 20, 80, 0.18);
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--vp-c-text-1);
 }
 
 .po-body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
+  display: grid;
+  grid-row: 2 / span 4;
+  grid-template-rows: subgrid;
+  row-gap: 0;
   padding: 20px 24px 24px;
 }
 
 .po-meta {
+  grid-row: 1;
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.02em;
@@ -648,6 +649,7 @@ watch([status, theme], ([newStatus, newTheme]) => {
 }
 
 .po-title {
+  grid-row: 2;
   margin-top: 6px;
   font-size: 20px;
   font-weight: 700;
@@ -678,7 +680,9 @@ watch([status, theme], ([newStatus, newTheme]) => {
 }
 
 .po-description {
+  grid-row: 3;
   display: -webkit-box;
+  align-self: start;
   margin-top: 10px;
   overflow: hidden;
   -webkit-box-orient: vertical;
@@ -692,10 +696,13 @@ watch([status, theme], ([newStatus, newTheme]) => {
 .po-tags {
   position: relative;
   z-index: 2;
+  grid-row: 4;
   display: flex;
   flex-wrap: wrap;
+  /* Only as tall as the tags, so the empty space below stays part of the
+     card link. */
+  align-self: start;
   gap: 6px;
-  margin-top: auto;
   padding: 20px 0 0;
   list-style: none;
 }
@@ -744,8 +751,8 @@ watch([status, theme], ([newStatus, newTheme]) => {
 
 @media (prefers-reduced-motion: reduce) {
   .po-card,
-  .po-cover img,
-  .po-cover :deep(svg) {
+  .po-cover > img,
+  .po-cover > :deep(.project-cover) {
     transition: none;
   }
 
@@ -753,8 +760,8 @@ watch([status, theme], ([newStatus, newTheme]) => {
     transform: none;
   }
 
-  .po-card:hover .po-cover img,
-  .po-card:hover .po-cover :deep(svg) {
+  .po-card:hover .po-cover > img,
+  .po-card:hover .po-cover > :deep(.project-cover) {
     transform: none;
   }
 }

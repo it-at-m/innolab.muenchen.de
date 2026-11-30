@@ -16,7 +16,8 @@ bild: /images/parkhausradar_vorschau.webp
 Mit dem Parkhausradar sehen Bürger\*innen auf dem Smartphone, wie viele Plätze in den Parkhäusern der Münchner Innenstadt gerade frei sind.
 
 **Zeitraum:** 2026\
-**Partner:** Mobilitätsreferat
+**Partner:** Mobilitätsreferat\
+**Anwendung:** [parkhausradar.muenchen.de](https://parkhausradar.muenchen.de)
 
 ## Ausgangslage
 

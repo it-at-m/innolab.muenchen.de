@@ -1,10 +1,22 @@
 :root {
   --vp-nav-logo-height: 32px;
   --innolab-logo-color: #003ceb;
+  --innolab-cover-blue-start: #003ceb;
+  --innolab-cover-blue-end: #1e6cff;
+  --innolab-cover-navy-start: #071a4a;
+  --innolab-cover-navy-end: #003ceb;
+  --innolab-cover-teal-start: #003ceb;
+  --innolab-cover-teal-end: #00a3b4;
 }
 
 html.dark {
   --innolab-logo-color: #ffffff;
+  --innolab-cover-blue-start: #0d203b;
+  --innolab-cover-blue-end: #003ceb;
+  --innolab-cover-navy-start: #050f20;
+  --innolab-cover-navy-end: #0d2f6e;
+  --innolab-cover-teal-start: #0d203b;
+  --innolab-cover-teal-end: #007a87;
 }
 
 /* Animated logo replaces the default hero image. The default theme sizes

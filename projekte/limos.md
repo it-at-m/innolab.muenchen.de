@@ -3,9 +3,11 @@ title: Digitalisierung von Medienbestellungen
 description: Wie wir gemeinsam mit der Münchner Stadtbibliothek den Bestellprozess für Medien digitalisiert haben.
 status: abgeschlossen
 partner: Münchner Stadtbibliothek
+zeitraum: 2026
 themen:
   - Prozessdigitalisierung
   - UX-Design
+bild: /images/limos_vorschau.webp
 ---
 
 # Digitalisierung von Medienbestellungen <Badge type="tip" text="Abgeschlossen" />

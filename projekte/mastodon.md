@@ -2,10 +2,12 @@
 title: social.muenchen.de
 description: Unter social.muenchen.de betreibt die Landeshauptstadt München eine eigene Mastodon-Instanz im Fediverse, offen lesbar ohne Konto und mit einem Backup, das den Anbieterwechsel mitplant.
 status: in-arbeit
+zeitraum: 2026
 themen:
   - Digitale Souveränität
   - Open Source
   - Kommunikation
+bild: /images/mastodon_vorschau.webp
 ---
 
 <script setup>

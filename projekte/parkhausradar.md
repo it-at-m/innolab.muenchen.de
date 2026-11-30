@@ -8,7 +8,7 @@ themen:
   - Mobilität
   - Offene Daten
   - Open Source
-bild: /images/parkhausradar_desktop_screenshot.jpg
+bild: /images/parkhausradar_vorschau.webp
 ---
 
 # Parkhausradar <Badge type="tip" text="Abgeschlossen" />

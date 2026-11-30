@@ -1,6 +1,11 @@
 ---
 title: Die städtische Mastodon-Instanz - social.muenchen.de
 description: Unter social.muenchen.de betreibt die Landeshauptstadt München eine eigene Mastodon-Instanz im Fediverse, offen lesbar ohne Konto und mit einem Backup, das den Anbieterwechsel mitplant.
+status: in-arbeit
+themen:
+  - Digitale Souveränität
+  - Open Source
+  - Kommunikation
 ---
 
 <script setup>

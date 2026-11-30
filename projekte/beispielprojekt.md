@@ -71,10 +71,11 @@ Seiten, die nicht in der Übersicht erscheinen sollen (wie diese Vorlage), bekom
 
 ## Vorschaubild
 
-Das Vorschaubild aus `bild` erscheint auf der Projektkarte im Format 16:10.
+Das Vorschaubild aus `bild` erscheint auf der Projektkarte im Format 16:9.
 Damit man auf einen Blick erkennt, worum es geht, gelten diese Regeln:
 
-- Format 16:10, mindestens 1280 × 800 Pixel, am besten als WebP.
+- Format 16:9, zum Beispiel 1400 × 792 Pixel, am besten als WebP.
+  Die Karte zeigt das Bild ungeschnitten, wichtige Inhalte dürfen also bis an den Rand gehen.
 - Das Thema zeigen statt eines Gerätemockups: ein Foto vom Ort oder Gegenstand des Projekts oder ein vergrößerter Ausschnitt der Anwendung, in dem die Inhalte gut lesbar sind.
 - Oben links etwas Platz lassen, dort liegt das Status-Badge.
 - Ohne Bild erzeugt die Übersicht automatisch ein Muster.

@@ -10,7 +10,7 @@ themen:
 bild: /images/limos_vorschau.webp
 ---
 
-# Digitalisierung von Medienbestellungen <Badge type="tip" text="Abgeschlossen" />
+# Digitalisierung von Medienbestellungen <ProjectStatus />
 
 Gemeinsam mit der Münchner Stadtbibliothek haben wir den Bestellprozess für Medien digital weiterentwickelt.
 

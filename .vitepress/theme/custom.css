@@ -7,6 +7,11 @@
   --innolab-cover-navy-end: #003ceb;
   --innolab-cover-teal-start: #003ceb;
   --innolab-cover-teal-end: #00a3b4;
+  /* Project status follows traffic-light logic. "Eingestellt" is gray, not
+     red: stopping a project is a result in the lab, not a failure. */
+  --innolab-status-in-arbeit: #f2a900;
+  --innolab-status-abgeschlossen: #1f8a4c;
+  --innolab-status-eingestellt: #7a8494;
 }
 
 html.dark {
@@ -17,6 +22,8 @@ html.dark {
   --innolab-cover-navy-end: #0d2f6e;
   --innolab-cover-teal-start: #0d203b;
   --innolab-cover-teal-end: #007a87;
+  --innolab-status-abgeschlossen: #22a05a;
+  --innolab-status-eingestellt: #8b95a7;
 }
 
 /* Animated logo replaces the default hero image. The default theme sizes
@@ -128,9 +135,11 @@ html.dark {
   --vp-button-brand-active-text: #ffffff;
 }
 
-/* The default theme top-aligns badges in h1, which places project status
-   badges visibly above the heading's text center. */
-.vp-doc h1 > .VPBadge {
-  margin-top: 0;
+/* Status pill behind the heading of a project page (`<ProjectStatus />`).
+   Centered on the heading text; the border sets it off from the page
+   background, which is lighter than the pill in dark mode. */
+.vp-doc h1 > .project-status {
+  margin-left: 8px;
+  border: 1px solid var(--vp-c-divider);
   vertical-align: middle;
 }

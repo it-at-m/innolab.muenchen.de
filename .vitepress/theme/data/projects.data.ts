@@ -1,15 +1,23 @@
 import { createContentLoader } from "vitepress";
 
-import type { Project } from "./projects";
+import type { Project, ProjectStatus } from "./projects";
 
 import { isProjectStatus, PROJECT_STATUS } from "./projects";
 
 declare const data: Project[];
 export { data };
 
-// Running projects first, then the most recent ones, then alphabetically.
+// Running projects first, then finished, then stopped ones. Within a status
+// the most recent ones come first, then alphabetically.
+const STATUS_ORDER: Record<ProjectStatus, number> = {
+  "in-arbeit": 0,
+  abgeschlossen: 1,
+  eingestellt: 2,
+};
+
 function compareProjects(a: Project, b: Project): number {
-  if (a.status !== b.status) return a.status === "in-arbeit" ? -1 : 1;
+  const byStatus = STATUS_ORDER[a.status] - STATUS_ORDER[b.status];
+  if (byStatus !== 0) return byStatus;
   const byPeriod = (b.zeitraum ?? "").localeCompare(a.zeitraum ?? "");
   if (byPeriod !== 0) return byPeriod;
   return a.title.localeCompare(b.title, "de");

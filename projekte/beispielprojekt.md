@@ -1,10 +1,11 @@
 ---
 title: Beispielprojekt
 description: Diese Projektseite zeigt, wie Vorhaben im InnoLab dokumentiert werden.
+status: in-arbeit
 uebersicht: false
 ---
 
-# Beispielprojekt <Badge type="warning" text="In Arbeit" />
+# Beispielprojekt <ProjectStatus />
 
 Diese Seite dient als Vorlage für neue Projekte.
 
@@ -32,13 +33,18 @@ Halte fest, wie es weitergeht und wo andere Teams anknüpfen können.
 
 ## Projektstatus
 
-Der aktuelle Stand wird als Badge hinter der Überschrift angezeigt.
-In der [Projektübersicht](./index.md) kommt er aus dem Feld `status` im Frontmatter:
+Der aktuelle Stand steht im Feld `status` im Frontmatter.
+Von dort übernehmen ihn die [Projektübersicht](./index.md) und das Badge hinter der Überschrift, das ihr mit `<ProjectStatus />` einbindet:
 
-| Status        | Frontmatter             | Badge                                       |
-| ------------- | ----------------------- | ------------------------------------------- |
-| In Arbeit     | `status: in-arbeit`     | `<Badge type="warning" text="In Arbeit" />` |
-| Abgeschlossen | `status: abgeschlossen` | `<Badge type="tip" text="Abgeschlossen" />` |
+```md
+# Name des Projekts <ProjectStatus />
+```
+
+| Status        | Frontmatter             | Bedeutung                                                    |
+| ------------- | ----------------------- | ------------------------------------------------------------ |
+| In Arbeit     | `status: in-arbeit`     | Das Projekt läuft gerade.                                    |
+| Abgeschlossen | `status: abgeschlossen` | Das Projekt ist fertig und hat sein Ziel erreicht.           |
+| Eingestellt   | `status: eingestellt`   | Das Projekt wurde bewusst beendet, die Erkenntnisse bleiben. |
 
 ## Frontmatter für neue Projekte
 
@@ -49,7 +55,7 @@ Ein neues Projekt muss dort also nicht von Hand eingetragen werden.
 ---
 title: Name des Projekts
 description: Eine kurze Zusammenfassung für Suchmaschinen, Seitenvorschau und Projektkarte.
-status: in-arbeit # oder: abgeschlossen
+status: in-arbeit # oder: abgeschlossen, eingestellt
 partner: Name des Referats oder der Organisation # optional
 zeitraum: 2026 # optional
 themen: # optional, steuert den Themenfilter
@@ -62,3 +68,13 @@ bild: /images/projektname_vorschau.jpg # optional, sonst wird ein Muster erzeugt
 `title`, `description` und `status` sind Pflicht.
 Fehlen sie, bricht der Build mit einer Fehlermeldung ab.
 Seiten, die nicht in der Übersicht erscheinen sollen (wie diese Vorlage), bekommen `uebersicht: false`.
+
+## Vorschaubild
+
+Das Vorschaubild aus `bild` erscheint auf der Projektkarte im Format 16:10.
+Damit man auf einen Blick erkennt, worum es geht, gelten diese Regeln:
+
+- Format 16:10, mindestens 1280 × 800 Pixel, am besten als WebP.
+- Das Thema zeigen statt eines Gerätemockups: ein Foto vom Ort oder Gegenstand des Projekts oder ein vergrößerter Ausschnitt der Anwendung, in dem die Inhalte gut lesbar sind.
+- Oben links etwas Platz lassen, dort liegt das Status-Badge.
+- Ohne Bild erzeugt die Übersicht automatisch ein Muster.

@@ -9,6 +9,7 @@
 export const PROJECT_STATUS = {
   "in-arbeit": "In Arbeit",
   abgeschlossen: "Abgeschlossen",
+  eingestellt: "Eingestellt",
 } as const;
 
 export type ProjectStatus = keyof typeof PROJECT_STATUS;

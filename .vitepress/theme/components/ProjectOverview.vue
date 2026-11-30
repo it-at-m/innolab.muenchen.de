@@ -605,7 +605,7 @@ watch([status, theme], ([newStatus, newTheme]) => {
 .po-cover {
   position: relative;
   grid-row: 1;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   border-bottom: 1px solid var(--vp-c-divider);
   background-color: var(--vp-c-bg-soft);

@@ -1,5 +1,5 @@
 ---
-title: social.muenchen.de
+title: social.muenchen.de - die städtische Mastodon-Instanz
 description: Unter social.muenchen.de betreibt die Landeshauptstadt München eine eigene Mastodon-Instanz im Fediverse, offen lesbar ohne Konto und mit einem Backup, das den Anbieterwechsel mitplant.
 status: in-arbeit
 partner: Stadtweit
@@ -15,7 +15,7 @@ bild: /images/mastodon_vorschau.webp
 import MastodonBackupDiagram from "../.vitepress/theme/components/MastodonBackupDiagram.vue";
 </script>
 
-# Mastodon-Instanz social.muenchen.de <ProjectStatus />
+# social.muenchen.de - die städtische Mastodon-Instanz <ProjectStatus />
 
 Die Landeshauptstadt München betreibt unter [social.muenchen.de](https://social.muenchen.de) eine eigene Instanz im Fediverse.
 Der Kanal ist seit dem Soft Launch im September 2026 erreichbar, aber noch nicht offiziell beworben.

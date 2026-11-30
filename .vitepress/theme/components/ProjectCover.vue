@@ -13,7 +13,7 @@ const props = defineProps<{ seed: string }>();
 const WIDTH = 400;
 // Color variants, defined as CSS variables in custom.css for both themes.
 const VARIANTS = ["blue", "navy", "teal"] as const;
-const HEIGHT = 250;
+const HEIGHT = 225;
 
 // FNV-1a: small, stable string hash. Good enough to vary a composition.
 function hash(value: string): number {

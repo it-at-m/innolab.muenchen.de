@@ -88,7 +88,7 @@ export default defineConfig({
 
     footer: {
       message:
-        'Mit ❤ gemacht von it@M | <a href="/impressum">Impressum & Datenschutz</a> | <a href="/accessibility">Barrierefreiheit</a>',
+        'Mit <span class="heart" title="und viel Kaffee">❤</span> gemacht von it@M | <a href="/impressum">Impressum & Datenschutz</a> | <a href="/accessibility">Barrierefreiheit</a>',
     },
   },
 });

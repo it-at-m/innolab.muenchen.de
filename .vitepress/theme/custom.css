@@ -137,9 +137,10 @@ html.dark {
 
 /* Status pill behind the heading of a project page (`<ProjectStatus />`).
    Centered on the heading text; the border sets it off from the page
-   background, which is lighter than the pill in dark mode. */
+   background, which is lighter than the pill in dark mode. The gap to the
+   title is the space in the markdown, not a margin: a margin would indent
+   the pill when a long title wraps it onto its own line. */
 .vp-doc h1 > .project-status {
-  margin-left: 8px;
   border: 1px solid var(--vp-c-divider);
   vertical-align: middle;
 }

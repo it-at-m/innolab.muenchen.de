@@ -3,15 +3,18 @@ title: Digitalisierung der Pässe im Sozialreferat
 description: Gemeinsam mit dem Sozialreferat haben wir die Digitalisierung von Ferienpass, Familienpass und München-Pass nutzerzentriert vorbereitet.
 status: abgeschlossen
 partner: Sozialreferat
+zeitraum: 2026
 themen:
   - Prozessdigitalisierung
   - UX-Design
+bild: /images/paesse_vorschau.webp
 ---
 
 # Digitalisierung der Pässe im Sozialreferat <ProjectStatus />
 
 In Zusammenarbeit mit dem Sozialreferat sollen der Ferien- und Familienpass sowie der München-Pass ganzheitlich digitalisiert werden.
 
+**Zeitraum:** 2026\
 **Partner:** Sozialreferat\
 **Anwendung:** [muenchen.de/ferienpass](https://muenchen.de/ferienpass)
 

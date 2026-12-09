@@ -13,7 +13,7 @@ startseite: 2
 
 # Digitalisierung der Pässe im Sozialreferat <ProjectStatus />
 
-In Zusammenarbeit mit dem Sozialreferat sollen der Ferien- und Familienpass sowie der München-Pass ganzheitlich digitalisiert werden.
+In Zusammenarbeit mit dem Sozialreferat sollen der [Ferienpass](https://stadt.muenchen.de/service/info/ferienangebote/1071749/), der [Familienpass](https://stadt.muenchen.de/service/info/ferienangebote/1071748/) und der [München-Pass](https://stadt.muenchen.de/service/info/munchenpass/1073956/n0/) ganzheitlich digitalisiert werden.
 
 **Zeitraum:** 2026\
 **Partner:** Sozialreferat\
@@ -96,6 +96,6 @@ Auch der digitale München-Pass ist für 2027 geplant, ein genauer Termin steht 
 
 ## Mehr zum Thema
 
-- [Ferienangebote der Stadt München](https://stadt.muenchen.de/service/info/ferienangebote/1071749/)
+- [Ferienpass auf stadt.muenchen.de](https://stadt.muenchen.de/service/info/ferienangebote/1071749/)
 - [Rathaus Umschau: Neue Ferienpässe ab sofort digital erhältlich](https://ru.muenchen.de/2026/189/Neue-Ferienpaesse-ab-sofort-digital-erhaeltlich-126319)
 - [Rathaus Umschau: München-, Familien- und Ferienpass künftig digital](https://ru.muenchen.de/2026/54/Muenchen-Familien-und-Ferienpass-kuenftig-digital-123520)

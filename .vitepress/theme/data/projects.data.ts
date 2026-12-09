@@ -23,6 +23,14 @@ function compareProjects(a: Project, b: Project): number {
   return a.title.localeCompare(b.title, "de");
 }
 
+function parseHomePosition(url: string, value: unknown): number | undefined {
+  if (value === undefined || value === null) return undefined;
+  if (!Number.isInteger(value) || (value as number) < 1) {
+    throw new Error(`${url}: "startseite" muss eine Zahl ab 1 sein.`);
+  }
+  return value as number;
+}
+
 /**
  * Collects all project pages under `projekte/` for the project overview.
  *
@@ -33,7 +41,7 @@ function compareProjects(a: Project, b: Project): number {
  */
 export default createContentLoader("projekte/*.md", {
   transform(pages): Project[] {
-    return pages
+    const projects = pages
       .filter((page) => page.url !== "/projekte/")
       .filter((page) => page.frontmatter.uebersicht !== false)
       .map(({ url, frontmatter: fm }) => {
@@ -54,8 +62,18 @@ export default createContentLoader("projekte/*.md", {
           zeitraum: fm.zeitraum ? String(fm.zeitraum) : undefined,
           themen: Array.isArray(fm.themen) ? fm.themen.map(String) : [],
           bild: fm.bild ? String(fm.bild) : undefined,
+          startseite: parseHomePosition(url, fm.startseite),
         };
       })
       .sort(compareProjects);
+
+    const positions = projects.flatMap((p) => p.startseite ?? []);
+    const duplicate = positions.find((n, i) => positions.indexOf(n) !== i);
+    if (duplicate !== undefined) {
+      throw new Error(
+        `"startseite: ${duplicate}" ist mehreren Projekten zugeordnet.`
+      );
+    }
+    return projects;
   },
 });

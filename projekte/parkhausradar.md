@@ -9,6 +9,7 @@ themen:
   - Offene Daten
   - Open Source
 bild: /images/parkhausradar_vorschau.webp
+startseite: 3
 ---
 
 # Parkhausradar <ProjectStatus />

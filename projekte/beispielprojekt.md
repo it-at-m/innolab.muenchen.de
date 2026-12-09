@@ -62,12 +62,18 @@ themen: # optional, steuert den Themenfilter
   - Mobilität
   - Offene Daten
 bild: /images/projektname_vorschau.jpg # optional, sonst wird ein Muster erzeugt
+startseite: 1 # optional, Platz unter "Aktuelle Projekte" auf der Startseite
 ---
 ```
 
 `title`, `description` und `status` sind Pflicht.
 Fehlen sie, bricht der Build mit einer Fehlermeldung ab.
 Seiten, die nicht in der Übersicht erscheinen sollen (wie diese Vorlage), bekommen `uebersicht: false`.
+
+Unter "Aktuelle Projekte" zeigt die Startseite bis zu drei Projekte.
+Welche das sind und in welcher Reihenfolge, steuert `startseite: 1`, `2` und `3`.
+Jede Zahl darf nur einmal vergeben sein.
+Hat kein Projekt das Feld, zeigt die Startseite die ersten drei Projekte der Übersicht.
 
 ## Vorschaubild
 

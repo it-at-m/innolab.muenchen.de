@@ -9,6 +9,7 @@ themen:
   - Open Source
   - Kommunikation
 bild: /images/mastodon_vorschau.webp
+startseite: 1
 ---
 
 <script setup>

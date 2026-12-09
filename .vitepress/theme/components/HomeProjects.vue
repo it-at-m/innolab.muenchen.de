@@ -2,9 +2,10 @@
 /**
  * "Aktuelle Projekte" teaser on the home page.
  *
- * Shows the first few projects in the order of the project overview
- * (running first, then the most recent), so the home page always points
- * at real work without being maintained by hand.
+ * Projects pick their slot with `startseite: 1`, `2`, ... in their
+ * frontmatter. Without any such entry, the teaser falls back to the first
+ * projects of the overview (running first, then the most recent), so the
+ * home page never shows an empty section.
  */
 import { withBase } from "vitepress";
 
@@ -13,7 +14,10 @@ import ProjectCover from "./ProjectCover.vue";
 import ProjectStatusBadge from "./ProjectStatusBadge.vue";
 
 const MAX = 3;
-const teaser = projects.slice(0, MAX);
+const featured = projects
+  .filter((p) => p.startseite !== undefined)
+  .sort((a, b) => a.startseite! - b.startseite!);
+const teaser = (featured.length ? featured : projects).slice(0, MAX);
 </script>
 
 <template>

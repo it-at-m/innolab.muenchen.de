@@ -23,6 +23,8 @@ export interface Project {
   zeitraum?: string;
   themen: string[];
   bild?: string;
+  /** Position in the "Aktuelle Projekte" teaser on the home page. */
+  startseite?: number;
 }
 
 export function isProjectStatus(value: unknown): value is ProjectStatus {

@@ -8,6 +8,7 @@ themen:
   - Prozessdigitalisierung
   - UX-Design
 bild: /images/paesse_vorschau.webp
+startseite: 2
 ---
 
 # Digitalisierung der Pässe im Sozialreferat <ProjectStatus />

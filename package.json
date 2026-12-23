@@ -14,5 +14,8 @@
     "@muenchen/prettier-codeformat": "1.0.2",
     "vitepress": "1.6.4",
     "vue": "3.5.47"
+  },
+  "overrides": {
+    "vite": "6.4.6"
   }
 }
